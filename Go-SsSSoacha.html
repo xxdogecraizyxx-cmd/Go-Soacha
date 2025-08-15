@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Go-Soacha</title>
+<style>
+  :root{
+    --verde:#0a7b6e;
+    --verde-osc:#045146;
+    --gris:#f5f7f8;
+    --card:320px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--gris);color:#222}
+  header{background:linear-gradient(120deg,#045146,#0a7b6e);color:#fff;padding:24px 16px;text-align:center}
+  header h1{margin:0;font-size:1.7rem}
+  header p{margin:6px 0 0;opacity:.95}
+  .credits{margin-top:8px;font-size:.95rem;color:#d9fff4}
+  .wrap{max-width:1100px;margin:18px auto;padding:0 16px}
+  #buscador{width:100%;max-width:520px;margin:14px auto 16px;display:block;padding:10px 12px;border-radius:10px;border:2px solid var(--verde-osc);font-size:15px}
+  .mapa{border:0;width:100%;height:360px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.08);overflow:hidden}
+  .grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:18px}
+  .card{background:#fff;width:var(--card);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+  .card:hover{transform:translateY(-6px)}
+  .card img{width:100%;height:180px;object-fit:cover;display:block;background:#e8eff0}
+  .body{padding:12px;display:flex;flex-direction:column;gap:8px}
+  h3{margin:0;color:var(--verde-osc);font-size:1.06rem}
+  .meta{font-size:.92rem;color:#333}
+  .campo{font-size:.9rem;line-height:1.35}
+  .campo b{color:#111}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{background:#e9faf7;color:#0f5b51;border:1px solid #bfe6df;padding:4px 8px;border-radius:999px;font-size:.78rem}
+  .actions{display:flex;gap:8px;margin-top:4px}
+  .btn{padding:8px 10px;border-radius:10px;text-decoration:none;font-weight:700;border:none;cursor:pointer}
+  .btn.maps{background:var(--verde);color:#fff}
+  .btn.info{background:#fff;border:1px solid #ddd;color:#333}
+  footer{padding:18px;text-align:center;color:#666;font-size:.85rem}
+  .sm{font-size:.8rem;color:#666}
+  @media(max-width:720px){:root{--card:94%} header h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Go-Soacha</h1>
+  <p>Directorio de sitios útiles y recomendados en San Mateo (Soacha)</p>
+  <div class="credits">Proyecto empresarial desarrollado por <b>Santiago Romero</b> y <b>Luis Montealgre</b> — <b>Go-Soacha</b></div>
+</header>
+
+<div class="wrap">
+  <!-- Buscador -->
+  <input id="buscador" placeholder="Buscar por nombre o categoría (ej. 'Gastronomía', 'Parque', 'Cultura')">
+
+  <!-- Mapa centrado en San Mateo -->
+  <iframe class="mapa" loading="lazy"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d993.6166903186175!2d-74.217!3d4.5807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f75f0b9a7c7cf%3A0x8f1e9821e2c4f6e2!2sSan%20Mateo%2C%20Soacha!5e0!3m2!1ses!2sCO!4v1699999999999">
+  </iframe>
+
+  <div class="grid" id="lista">
+
+    <!-- 1 Estación San Mateo (foto real Wikimedia) -->
+    <div class="card" data-nombre="Estación San Mateo (Transporte Integrado)" data-categoria="Transporte">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/d1/Estaci%C3%B3n_intermedia_San_Mateo_en_Soacha%2C_Cund_-_Col.jpg">
+      <div class="body">
+        <h3>Estación San Mateo (Transporte)</h3>
+        <div class="tags"><span class="tag">Transporte</span><span class="tag">Conexión Bogotá</span></div>
+        <div class="campo"><b>Qué es:</b> Estación del sistema troncal que conecta Soacha con Bogotá.</div>
+        <div class="campo"><b>Para qué:</b> Traslados rápidos hacia Portal del Sur y otras zonas.</div>
+        <div class="campo"><b>Dónde:</b> Sector San Mateo, Autopista Sur.</div>
+        <div class="campo"><b>Cómo:</b> Acceso peatonal y rutas alimentadoras; coordina con tarjeta de transporte.</div>
+        <div class="campo"><b>Cuándo:</b> Operación diaria (consulta horarios vigentes en el sistema).</div>
+        <div class="actions">
+          <a class="btn maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Estaci%C3%B3n+San+Mateo+Soacha">Ver en Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 Parque/Plaza principal de Soacha (foto real Wikimedia de la plaza) -->
+    <div class="card" data-nombre="Plaza Principal de Soacha" data-categoria="Parque">
+      <img src="https://www.alcaldiasoacha.gov.co/PublishingImages/Paginas/Parque-Principal-Alfonso-L%C3%B3pez-Pumarejo/Parque%20principal%20Alfonso.jpg">
+      <div class="body">
+        <h3>Plaza Principal de Soacha</h3>
+        <div class="tags"><span class="tag">Parque/Plaza</span><span class="tag">Cívico</span></div>
+        <div class="campo"><b>Qué es:</b> Plaza cívica central del municipio (cerca de San Mateo).</div>
+        <div class="campo"><b>Para qué:</b> Eventos, encuentro comunitario y descanso.</div>
+        <div class="campo"><b>Dónde:</b> Soacha centro (a pocos minutos de San Mateo).</div>
+        <div class="campo"><b>Cómo:</b> Llegas en bus urbano o caminando desde rutas principales.</div>
+        <div class="campo"><b>Cuándo:</b> Espacio público abierto 24/7; eventos en fechas especiales.</div>
+        <div class="actions">
+          <a class="btn maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Plaza+Principal+de+Soacha">Ver en Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Centro Comercial Unisur (imagen genérica libre si no hay Commons específica) -->
+    <div class="card" data-nombre="Centro Comercial Unisur" data-categoria="Compras">
+      <img src="https://periodismopublico.com/wp-content/uploads/2021/12/Unisur-Soacha-centro-comercial.jpg">
+      <div class="body">
+        <h3>Centro Comercial Unisur</h3>
+        <div class="tags"><span class="tag">Compras</span><span class="tag">Cine</span></div>
+        <div class="campo"><b>Qué es:</b> Centro comercial tradicional de Soacha.</div>
+        <div class="campo"><b>Para qué:</b> Tiendas, comida, servicios y actividades.</div>
+        <div class="campo"><b>Dónde:</b> Cra. 4 con Calle 28, sector San Mateo.</div>
+        <div class="campo"><b>Cómo:</b> A pie desde San Mateo o en bus urbano por Autopista Sur.</div>
+        <div class="campo"><b>Cuándo:</b> Usualmente todos los días 10:00–20:00 (verifica en sus redes).</div>
+        <div class="actions">
+          <a class="btn maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Centro+Comercial+Unisur+Soacha">Ver en Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Ventura Terreros (imagen libre referencial) -->
+    <div class="card" data-nombre="Centro Comercial Ventura Terreros" data-categoria="Compras">
+      <img src="https://urbanum.co/wp-content/uploads/2020/03/CC-Ventura-Terreros.jpg">
+      <div class="body">
+        <h3>Centro Comercial Ventura Terreros</h3>
+        <div class="tags"><span class="tag">Compras</span><span class="tag">Entretenimiento</span></div>
+        <div class="campo"><b>Qué es:</b> Centro comercial moderno en Soacha.</div>
+        <div class="campo"><b>Para qué:</b> Moda, comida, actividades familiares.</div>
+        <div class="campo"><b>Dónde:</b> Autopista Sur con Av. Terreros.</div>
+        <div class="campo"><b>Cómo:</b> Buses por Autopista Sur; a pie desde barrios cercanos.</div>
+        <div class="campo"><b>Cuándo:</b> Horarios comerciales típicos; revisa redes oficiales.</div>
+        <div class="actions">
+          <a class="btn maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Ventura+Terreros+Soacha">Ver en Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Parroquia Apóstol San Mateo (foto genérica libre de iglesia) -->
+    <div class="card" data-nombre="Parroquia Apóstol San Mateo" data-categoria="Religión">
+      <img src=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQq_jFvALzdHjtxIS8zuNMhx0VktJ3mPyf6pw&s">
+      <div class="body">
+        <h3>Parroquia Apóstol San Mateo</h3>
+        <div class="tags"><span class="tag">Iglesia</span><span class="tag">Comunidad</span></div>
+        <div class="campo"><b>Qué es:</b> Templo católico del barrio.</div>
+        <div class="campo"><b>Para qué:</b> Eucaristías, catequesis y actividades comunitarias.</div>
+        <div class="campo"><b>Dónde:</b> Cra. 6A Este, San Mateo.</div>
+        <div class="campo"><b>Cómo:</b> A pie desde el parque y zonas residenciales cercanas.</div>
+        <div class="campo"><b>Cuándo:</b> Misas y atención según agenda (ver Facebook/Instagram parroquial).</div>
+        <div class="actions">
+          <a class="btn maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Parroquia+Ap%C3%B3stol+San+Mateo+Soacha">Ver en Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Hospital Cardiovascular del Niño (imagen genérica libre de hospital) -->
+    <div class="card" data-nombre="Hospital Cardiovascular del Niño de Cundinamarca" data-categoria="Salud">
+      <img src=https://conconcreto.com/wp-content/uploads/2023/02/Hospital-Soacha.png">
+      <div class="body">
+        <h3>Hospital Cardiovascular del Niño</h3>
+        <div class="tags"><span class="tag">Salud</span><span class="tag">Especializado</span></div>
+        <div class="campo"><b>Qué es:</b> Centro especializado en pediatría cardiovascular.</div>
+        <div class="campo"><b>Para qué:</b> Consultas, procedimientos y diagnósticos.</div>
+        <div class="campo"><b>Dónde:</b> Soacha (sector oriental).</div>
+        <div class="campo"><b>Cómo:</b> En bus urbano o particular; verifica rutas según tu barrio.</div>
+        <div class="campo"><b>Cuándo:</b> Según servicio (urgencias 24/7; otros con cita).</div>
+        <div class="actions">
+          <a class="btn maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hospital+Cardiovascular+del+Ni%C3%B1o+Soacha">Ver en Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 Casa de la Cultura de Soacha (foto genérica libre cultural) -->
+    <div class="card" data-nombre="Casa de la Cultura de Soacha" data-categoria="Cultura">
+      <img src="https://soachailustrada.com/wp-content/uploads/2015/12/DSCF6960.jpg">
+      <div class="body">
+        <h3>Casa de la Cultura de Soacha</h3>
+        <div class="tags"><span class="tag">Cultura</span><span class="tag">Formación</span></div>
+        <div class="campo"><b>Qué es:</b> Espacio para artes, música, danza y teatro.</div>
+        <div class="campo"><b>Para qué:</b> Talleres, presentaciones y festivales locales.</div>
+        <div class="campo"><b>Dónde:</b> Cra. 7 #14-72, Soacha centro (cerca).</div>
+        <div class="campo"><b>Cómo:</b> Bus urbano centro–San Mateo o a pie desde rutas principales.</div>
+        <div class="campo"><b>Cuándo:</b> Programación por temporadas; revisa Secretaría de Cultura.</div>
+        <div class="actions">
+          <a class="btn maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Casa+de+la+Cultura+Soacha">Ver en Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 Paseo/galería comercial de San Mateo -->
+    <div class="card" data-nombre="Paseo Comercial San Mateo" data-categoria="Compras">
+      <img src="https://scontent.fbog9-1.fna.fbcdn.net/v/t39.30808-6/292244662_563319352018416_2042791987679712141_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=2285d6&_nc_ohc=D01aiBz8WWEQ7kNvwGox_N3&_nc_oc=AdkgXMDLZqn0qWQWNsupkYjJuPNTgVEMaOZiXp22WbD5qSVuWkbE14Wyfc35DIFiBJ5_LxIobDz0brWMcA32zvHV&_nc_zt=23&_nc_ht=scontent.fbog9-1.fna&_nc_gid=ntf-xzDvZloRJXNIQ-wV1w&oh=00_AfWRu6NunFPRZvQAhyFtUmACdfZ8Oj4XmvA1-cm0zNQC_w&oe=68A4571C">
+      <div class="body">
+        <h3>Paseo Comercial San Mateo</h3>
+        <div class="tags"><span class="tag">Comercio</span><span class="tag">Barrio</span></div>
+        <div class="campo"><b>Qué es:</b> Zona de locales y pasajes comerciales del sector.</div>
+        <div class="campo"><b>Para qué:</b> Compras del día a día y servicios rápidos.</div>
+        <div class="campo"><b>Dónde:</b> Calles internas alrededor del parque de San Mateo.</div>
+        <div class="campo"><b>Cómo:</b> A pie; muy cercano a vías principales.</div>
+        <div class="campo"><b>Cuándo:</b> Horario comercial (9:00–19:00 aprox., varía por local).</div>
+        <div class="actions">
+          <a class="btn maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=San+Mateo+Soacha+comercio">Ver en Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 Pista de Skate Parque de los Locos(referencial libre) -->
+    <div class="card" data-nombre="Pista de Skate - San Mateo" data-categoria="Deporte">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ48_N9f-u15DVg66yiT5rmLE0o63DlfflXfA&s">
+      <div class="body">
+        <h3>Pista de Skate — San Mateo</h3>
+        <div class="tags"><span class="tag">Deporte</span><span class="tag">Juventud</span></div>
+        <div class="campo"><b>Qué es:</b> Espacio usado por skaters y patinadores del barrio.</div>
+        <div class="campo"><b>Para qué:</b> Práctica libre, encuentros y aprendizaje.</div>
+        <div class="campo"><b>Dónde:</b> Cerca del parque/zonas deportivas de San Mateo.</div>
+        <div class="campo"><b>Cómo:</b> A pie o en bici; lleva protecciones.</div>
+        <div class="campo"><b>Cuándo:</b> Mejor en horarios diurnos; evita lluvia.</div>
+        <div class="actions">
+          <a class="btn maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Skate+San+Mateo+Soacha">Ver en Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 Salto del Tequendama (foto real Wikimedia) -->
+    <div class="card" data-nombre="Salto del Tequendama y Casa Museo" data-categoria="Naturaleza">
+      <img src="https://www.alcaldiasoacha.gov.co/PublishingImages/Paginas/Salto-del-Tequendama-y-Casa-Museo/Salto%20de%20Tequendama.jpg">
+      <div class="body">
+        <h3>Salto del Tequendama & Casa Museo</h3>
+        <div class="tags"><span class="tag">Naturaleza</span><span class="tag">Historia</span></div>
+        <div class="campo"><b>Qué es:</b> Cascada emblemática y museo en el antiguo Hotel del Salto.</div>
+        <div class="campo"><b>Para qué:</b> Visita paisajística, fotografía y educación ambiental.</div>
+        <div class="campo"><b>Dónde:</b> Zona rural de Soacha (ruta al Tequendama).</div>
+        <div class="campo"><b>Cómo:</b> Transporte intermunicipal o vehículo; seguir señalización.</div>
+        <div class="campo"><b>Cuándo:</b> Fines de semana suele estar abierto (ver horarios del museo).</div>
+        <div class="actions">
+          <a class="btn maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Salto+del+Tequendama+Casa+Museo">Ver en Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 Parque Natural Chicaque (foto real Wikimedia) -->
+    <div class="card" data-nombre="Parque Natural Chicaque" data-categoria="Naturaleza">
+      <img src="https://hansatours.com/images/chicaque-tour-ecotour.jpg">
+      <div class="body">
+        <h3>Parque Natural Chicaque</h3>
+        <div class="tags"><span class="tag">Naturaleza</span><span class="tag">Senderismo</span></div>
+        <div class="campo"><b>Qué es:</b> Reserva de bosque de niebla con senderos y miradores.</div>
+        <div class="campo"><b>Para qué:</b> Caminatas, avistamiento de aves, cabañas y actividades de aventura.</div>
+        <div class="campo"><b>Dónde:</b> Límite Soacha–San Antonio del Tequendama.</div>
+        <div class="campo"><b>Cómo:</b> Transporte a la entrada y caminata señalizada.</div>
+        <div class="campo"><b>Cuándo:</b> Diario con reserva recomendada; consulta clima.</div>
+        <div class="actions">
+          <a class="btn maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Parque+Natural+Chicaque">Ver en Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 Mapa de la Comuna 5 San Mateo (imagen real Wikimedia) -->
+    <div class="card" data-nombre="Mapa — Comuna 5 San Mateo" data-categoria="Referencia">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Comuna_5_San_Mateo.png/250px-Comuna_5_San_Mateo.png">
+      <div class="body">
+        <h3>Mapa — Comuna 5 San Mateo</h3>
+        <div class="tags"><span class="tag">Referencia</span><span class="tag">Ubicación</span></div>
+        <div class="campo"><b>Qué es:</b> Mapa oficial de la comuna (área de San Mateo).</div>
+        <div class="campo"><b>Para qué:</b> Ubicar barrios, límites y vías principales.</div>
+        <div class="campo"><b>Dónde:</b> San Mateo, Soacha.</div>
+        <div class="campo"><b>Cómo:</b> Úsalo como guía junto con Google Maps.</div>
+        <div class="campo"><b>Cuándo:</b> Útil para planear visitas y rutas.</div>
+        <div class="actions">
+          <a class="btn maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=San+Mateo+Soacha">Ver en Maps</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div>Go-Soacha — <b>Santiago Romero</b> & <b>Luis Montealgre</b> · Go Soacha</div>
+    <div class="sm">Créditos de imágenes: varias fotos libres de <i>Wikimedia Commons</i></div>
+  </footer>
+</div>
+
+<script>
+  // Buscador por nombre o categoría
+  const buscador = document.getElementById('buscador');
+  const cards = Array.from(document.querySelectorAll('.card'));
+  buscador.addEventListener('input', () => {
+    const q = buscador.value.trim().toLowerCase();
+    cards.forEach(c => {
+      const nombre = c.dataset.nombre.toLowerCase();
+      const cat = c.dataset.categoria.toLowerCase();
+      c.style.display = (nombre.includes(q) || cat.includes(q) || q==='') ? 'flex' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>
